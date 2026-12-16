@@ -14,48 +14,32 @@ const collections = [
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
   },
   {
-    id: "nature",
-    title: "Nature",
-    description: "Landscapes and natural wonders",
-    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80",
-  },
-  {
-    id: "cinematic",
-    title: "Cinematic",
-    description: "Film-inspired storytelling",
-    image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&q=80",
-  },
-  {
     id: "events",
     title: "Events",
-    description: "Captured moments in motion",
+    description: "Celebrations and moments captured in motion",
     image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80",
   },
   {
-    id: "urban",
-    title: "Urban",
-    description: "Cityscapes and architecture",
-    image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800&q=80",
-  },
-  {
-    id: "coastal",
-    title: "Coastal",
-    description: "Seascapes and shoreline",
-    image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&q=80",
+    id: "places-nature",
+    title: "Places & Nature",
+    description: "Landscapes, coastlines, cityscapes, and architecture",
+    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80",
   },
 ];
 
 function CollectionCard({
+  id,
   title,
   description,
   image,
 }: {
+  id: string;
   title: string;
   description: string;
   image: string;
 }) {
   return (
-    <article className="group relative aspect-[4/5] overflow-hidden rounded-sm bg-charcoal/5 dark:bg-white/5 cursor-pointer">
+    <Link href={`/collections/${id}`} className="group relative block aspect-[4/5] overflow-hidden rounded-sm bg-charcoal/5 dark:bg-white/5">
       <Image
         src={image}
         alt={title}
@@ -72,7 +56,7 @@ function CollectionCard({
           {description}
         </p>
       </div>
-    </article>
+    </Link>
   );
 }
 
@@ -104,6 +88,7 @@ export default function CollectionsPage() {
           {collections.map((collection) => (
             <CollectionCard
               key={collection.id}
+              id={collection.id}
               title={collection.title}
               description={collection.description}
               image={collection.image}

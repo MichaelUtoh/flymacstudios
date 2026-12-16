@@ -43,7 +43,7 @@ export function HeroVideo({
     <div className="relative h-full w-full min-h-[40vh] md:min-h-full overflow-hidden bg-charcoal">
       {/* Dark overlay for contrast */}
       <div
-        className="absolute inset-0 z-10 bg-black/40"
+        className="absolute inset-0 z-10 bg-black/10"
         aria-hidden="true"
       />
       {shouldShowVideo ? (
