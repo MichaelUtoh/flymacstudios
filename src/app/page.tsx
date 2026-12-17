@@ -105,7 +105,20 @@ export default function HomePage() {
         <section className="contact-section" id="contact" aria-labelledby="contact-heading">
           <div className="contact-topline"><p className="eyebrow">05 / YOUR NEXT PROJECT</p><span>FPV FILMMAKING · PROJECT ENQUIRIES</span></div>
           <h2 id="contact-heading" className="display-type contact-title scroll-reveal">LET&apos;S MAKE<br /><span>SOMETHING MOVE.</span></h2>
-          <div className="contact-bottomline"><p>Have a place, event, or idea you want to see differently?</p><a href="https://instagram.com/_slyPapi" target="_blank" rel="noopener noreferrer" className="contact-cta">GET IN TOUCH <span aria-hidden="true">↗</span></a></div>
+          <div className="contact-bottomline">
+            <p>Have a place, event, or idea you want to see differently?</p>
+            <div className="contact-methods" aria-label="Contact by phone or WhatsApp">
+              <a className="contact-method" href="tel:+2348180095009">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 3.8 9.4 3.3l2 4.8-2.1 1.4a14.1 14.1 0 0 0 5.2 5.2l1.4-2.1 4.8 2-.5 2.3a3 3 0 0 1-3.2 2.3A16.7 16.7 0 0 1 4.8 7a3 3 0 0 1 2.3-3.2Z" /></svg>
+                +234 818 009 5009
+              </a>
+              <a className="contact-method" href="https://wa.me/2348180095009" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4l-4.6 1.2 1.2-4.5a8.4 8.4 0 1 1 15.8-4.1Z" /><path d="M9 8.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.3 1 2.7 1.1 2.9c.2.2 2 3.1 4.8 4.2 2.4.9 2.9.7 3.4.6.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.2l-.9 1.1c-.2.2-.3.3-.6.1a7.5 7.5 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5L9 8.1Z" /></svg>
+                +234 818 009 5009
+              </a>
+            </div>
+            <a href="https://instagram.com/_slyPapi" target="_blank" rel="noopener noreferrer" className="contact-cta">GET IN TOUCH <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
       </main>
       <SiteFooter />
