@@ -23,7 +23,7 @@ export function EquipmentExperience() {
     let cancelled = false;
     let started = false;
     let renderer: ThreeTypes.WebGLRenderer | undefined;
-    let controls: { update: () => void; dispose: () => void; autoRotate: boolean } | undefined;
+    let controls: import("three/addons/controls/OrbitControls.js").OrbitControls | undefined;
     let animationFrame = 0;
     let resizeObserver: ResizeObserver | undefined;
     let visibilityObserver: IntersectionObserver | undefined;
@@ -282,6 +282,7 @@ function createSonyFx3Model(THREE: ThreeNamespace) {
   const bodyMaterial = material(THREE, 0x1c1f1b, 0.72, 0.38);
   const gripMaterial = material(THREE, 0x111310, 0.92, 0.08);
   const metal = material(THREE, 0x555a52, 0.38, 0.82);
+  const darkMetal = darken(THREE, metal);
   const lensBody = material(THREE, 0x131411, 0.34, 0.68);
   const lensRing = material(THREE, 0x777a70, 0.25, 0.9);
   const glass = new THREE.MeshStandardMaterial({ color: 0x2b515b, roughness: 0.12, metalness: 0.9, emissive: 0x0a1b20 });
