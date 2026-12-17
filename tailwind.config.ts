@@ -10,13 +10,16 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ["var(--font-cormorant)", "Georgia", "serif"],
+        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       colors: {
-        charcoal: "#2d2d2d",
-        "soft-gray": "#6b6b6b",
-        "dark-bg": "#0f0f0f",
+        charcoal: "#151713",
+        "soft-gray": "#666b61",
+        "dark-bg": "#131510",
+        sage: "#a8b39a",
+        acid: "#d8ff3e",
+        paper: "#f4f3ed",
       },
       transitionDuration: {
         DEFAULT: "300ms",
