@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ScrollEffects } from "@/components/ScrollEffects";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
+  variable: "--font-space-grotesk",
 });
 
 const inter = Inter({
@@ -18,11 +17,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Flymac Studios | Live to Tell Stories",
   description:
-    "Drone Pilot & Videographer. Premium creative portfolio — photography and film.",
+    "Flymac Studios creates cinematic FPV drone films for places, events, and ideas in motion.",
   openGraph: {
-    title: "Flymac Studios | Live to Tell Stories",
-    description:
-      "Drone Pilot & Videographer. Premium creative portfolio.",
+    title: "Flymac Studios | FPV stories in motion",
+    description: "Cinematic FPV filmmaking for places, events, and ideas in motion.",
   },
 };
 
@@ -41,16 +39,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="font-sans antialiased bg-white dark:bg-dark-bg text-charcoal dark:text-white/90 transition-colors duration-300">
+      <body className="font-sans antialiased bg-white dark:bg-dark-bg text-charcoal dark:text-white/90">
         <ThemeProvider>
-          <div className="fixed top-6 right-6 z-50">
-            <ThemeToggle />
-          </div>
           {children}
+          <ScrollEffects />
         </ThemeProvider>
       </body>
     </html>

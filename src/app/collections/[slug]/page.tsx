@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ProjectShowcase from "./project-showcase";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
-const collectionInfo: Record<string, { title: string; description: string }> = {
-  aerial: {
-    title: "Aerial",
-    description: "Bird's-eye perspectives from above",
-  },
-  events: {
-    title: "Events",
-    description: "Celebrations and moments captured in motion",
-  },
-  "places-nature": {
-    title: "Places & Nature",
-    description: "Landscapes, coastlines, cityscapes, and architecture",
-  },
+const collectionInfo: Record<string, { title: string; description: string; number: string }> = {
+  aerial: { title: "Aerial", description: "A wider point of view", number: "01" },
+  events: { title: "Events", description: "In the middle of the moment", number: "02" },
+  "places-nature": { title: "Places & Nature", description: "Space, texture, movement", number: "03" },
 };
 
 export function generateStaticParams() {
@@ -24,35 +18,28 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const collection = collectionInfo[params.slug];
   return {
-    title: collection ? `${collection.title} | Flymac Studios` : "Collection | Flymac Studios",
-    description: collection?.description ?? "Projects by Flymac Studios.",
+    title: collection ? `${collection.title} | Flymac Studios` : "Discipline | Flymac Studios",
+    description: collection?.description ?? "Creative disciplines by Flymac Studios.",
   };
 }
 
 export default function CollectionDetailPage({ params }: { params: { slug: string } }) {
   const collection = collectionInfo[params.slug];
-
-  if (!collection) {
-    return (
-      <main className="min-h-screen bg-white px-6 py-20 text-center text-charcoal dark:bg-dark-bg dark:text-white">
-        <h1 className="font-serif text-4xl">Collection not found</h1>
-        <Link href="/collections" className="mt-6 inline-block underline">Back to collections</Link>
-      </main>
-    );
-  }
+  if (!collection) notFound();
 
   return (
-    <main className="min-h-screen bg-white transition-colors duration-300 dark:bg-dark-bg">
-      <header className="border-b border-gray-100 dark:border-white/10">
-        <div className="mx-auto max-w-7xl px-6 py-8 md:py-12">
-          <Link href="/collections" className="mb-6 inline-block text-sm uppercase tracking-widest text-soft-gray transition-colors hover:text-charcoal dark:text-white/70 dark:hover:text-white">
-            ← All collections
-          </Link>
-          <h1 className="font-serif text-4xl tracking-tight text-charcoal dark:text-white md:text-6xl">{collection.title}</h1>
-          <p className="mt-3 max-w-xl text-soft-gray dark:text-white/70">{collection.description}</p>
+    <div className="site-shell">
+      <SiteHeader />
+      <main className="collection-detail section-pad">
+        <Link href="/collections" className="back-link">← All disciplines</Link>
+        <div className="collection-detail-heading">
+          <p className="eyebrow">DISCIPLINE / {collection.number}</p>
+          <h1 className="display-type">{collection.title.toUpperCase()}<span className="acid-mark">.</span></h1>
+          <p className="section-intro">{collection.description}</p>
         </div>
-      </header>
-      <ProjectShowcase collectionTitle={collection.title} />
-    </main>
+        <ProjectShowcase collectionTitle={collection.title} />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
