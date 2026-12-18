@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { HeroVideo } from "@/components/HeroVideo";
 import { EquipmentExperience } from "@/components/EquipmentExperience";
+import { ContactForm } from "@/components/ContactForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -105,6 +106,7 @@ export default function HomePage() {
         <section className="contact-section" id="contact" aria-labelledby="contact-heading">
           <div className="contact-topline"><p className="eyebrow">05 / YOUR NEXT PROJECT</p><span>FPV FILMMAKING · PROJECT ENQUIRIES</span></div>
           <h2 id="contact-heading" className="display-type contact-title scroll-reveal">LET&apos;S MAKE<br /><span>SOMETHING MOVE.</span></h2>
+          <ContactForm />
           <div className="contact-bottomline">
             <p>Have a place, event, or idea you want to see differently?</p>
             <div className="contact-methods" aria-label="Contact by phone or WhatsApp">
