@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { HeroVideo } from "@/components/HeroVideo";
 import { EquipmentExperience } from "@/components/EquipmentExperience";
+import { ContactForm } from "@/components/ContactForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -73,15 +75,14 @@ export default function HomePage() {
         </section>
 
         <section className="about-section section-pad" id="about" aria-labelledby="about-heading">
-          <div className="about-art scroll-reveal" aria-label="Graphic illustration of FPV goggles">
-            <div className="goggle-orbit orbit-one" /><div className="goggle-orbit orbit-two" />
-            <svg className="goggles-graphic" viewBox="0 0 600 360" fill="none" role="img" aria-labelledby="goggles-title">
-              <title id="goggles-title">An abstract illustration of FPV goggles</title>
-              <path d="M91 111c45-32 107-46 209-46s164 14 209 46l41 33-21 130c-7 41-44 70-86 70h-69c-30 0-57-15-72-41l-2-4-2 4c-15 26-42 41-72 41h-69c-42 0-79-29-86-70L50 144l41-33Z" stroke="currentColor" strokeWidth="3" />
-              <path d="M119 143c35-17 78-26 132-26h17v120c-17 23-38 34-65 34h-52c-27 0-45-18-50-47l-12-66 30-15Zm362 0c-35-17-78-26-132-26h-17v120c17 23 38 34 65 34h52c27 0 45-18 50-47l12-66-30-15Z" stroke="currentColor" strokeWidth="3" />
-              <path d="M268 117h64M71 154l-24-22m482 22 24-22M104 111l-25-31m417 31 25-31" stroke="currentColor" strokeWidth="3" />
-              <path d="M144 169c31-12 67-18 108-18m204 18c-31-12-67-18-108-18" stroke="var(--acid)" strokeWidth="8" strokeLinecap="round" />
-            </svg>
+          <div className="about-art scroll-reveal">
+            <Image
+              className="about-portrait"
+              src="/graphite-fpv-pilot.png"
+              alt="Graphite sketch portrait of an FPV pilot wearing flight goggles"
+              fill
+              sizes="(max-width: 700px) 100vw, 50vw"
+            />
             <span className="art-label art-label-top">FPV / FIELD OF VIEW</span>
             <span className="art-label art-label-bottom">SEE DIFFERENTLY ↗</span>
           </div>
@@ -105,6 +106,7 @@ export default function HomePage() {
         <section className="contact-section" id="contact" aria-labelledby="contact-heading">
           <div className="contact-topline"><p className="eyebrow">05 / YOUR NEXT PROJECT</p><span>FPV FILMMAKING · PROJECT ENQUIRIES</span></div>
           <h2 id="contact-heading" className="display-type contact-title scroll-reveal">LET&apos;S MAKE<br /><span>SOMETHING MOVE.</span></h2>
+          <ContactForm />
           <div className="contact-bottomline">
             <p>Have a place, event, or idea you want to see differently?</p>
             <div className="contact-methods" aria-label="Contact by phone or WhatsApp">
