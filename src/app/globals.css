@@ -130,9 +130,8 @@
 .flight-line { position: absolute; width: 100%; height: auto; left: 0; bottom: -3rem; color: rgba(216,255,62,.34); }
 
 .about-section { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(3rem, 9vw, 9rem); align-items: center; padding-block: clamp(7rem, 14vw, 13rem); }
-.about-art { position: relative; display: grid; place-items: center; min-height: clamp(20rem, 44vw, 39rem); overflow: hidden; background: var(--sage); color: var(--ink); }
-.goggles-graphic { position: relative; z-index: 1; width: 88%; max-width: 39rem; filter: drop-shadow(0 22px 0 rgba(21,23,19,.08)); }
-.goggle-orbit { position: absolute; width: 70%; aspect-ratio: 1; border: 1px solid rgba(21,23,19,.26); border-radius: 50%; }.orbit-one { transform: scaleY(.47) rotate(-26deg); }.orbit-two { width: 93%; transform: scaleY(.47) rotate(31deg); }
+.about-art { position: relative; min-height: clamp(20rem, 44vw, 39rem); overflow: hidden; background: #e9e7e1; color: var(--ink); }
+.about-portrait { object-fit: cover; object-position: center 42%; }
 .art-label { position: absolute; z-index: 2; font-size: .52rem; letter-spacing: .13em; }.art-label-top { top: 1.3rem; left: 1.4rem; }.art-label-bottom { right: 1.4rem; bottom: 1.3rem; }
 .about-copy > .eyebrow { color: var(--muted); }.about-copy h2 { margin: 2.1rem 0; font-size: clamp(4rem, 8vw, 8.4rem); line-height: .78; }
 .about-copy > p:not(.eyebrow) { max-width: 29rem; color: var(--muted); font-size: .9rem; line-height: 1.75; }.about-copy .about-note { margin: 1.5rem 0 2rem; font-size: .7rem !important; }
