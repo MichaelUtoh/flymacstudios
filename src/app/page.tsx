@@ -90,7 +90,7 @@ export default function HomePage() {
           <div className="about-copy scroll-reveal">
             <p className="eyebrow">03 / ABOUT THE PILOT</p>
             <h2 id="about-heading" className="display-type">FLY THE<br /><span>FEELING.</span></h2>
-            <p>Flymac Studios is an FPV drone pilot and filmmaking practice focused on capturing places and moments from a different perspective.</p>
+            <p>Flymac Studios is a Lagos-based FPV drone filmmaking practice, capturing places and moments across Nigeria and West Africa from a different perspective.</p>
             <p className="about-note">A personal portrait and more of the story are coming soon.</p>
             <a className="text-link" href="#contact">Start a conversation <span aria-hidden="true">↘</span></a>
           </div>

@@ -37,6 +37,40 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.flymacstudios.com/#organization",
+      name: "Flymac Studios",
+      url: "https://www.flymacstudios.com/",
+      description: "Lagos-based FPV drone filmmaking for properties, events, and brands across Nigeria and West Africa.",
+      telephone: "+2348180095009",
+      sameAs: ["https://instagram.com/_slyPapi"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.flymacstudios.com/#website",
+      name: "Flymac Studios",
+      url: "https://www.flymacstudios.com/",
+      publisher: { "@id": "https://www.flymacstudios.com/#organization" },
+      inLanguage: "en-NG",
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.flymacstudios.com/#fpv-filmmaking",
+      name: "FPV drone filmmaking",
+      provider: { "@id": "https://www.flymacstudios.com/#organization" },
+      areaServed: [
+        { "@type": "City", name: "Lagos" },
+        { "@type": "Country", name: "Nigeria" },
+        { "@type": "Place", name: "West Africa" },
+      ],
+    },
+  ],
+};
+
 const themeScript = `
   (function() {
     const stored = localStorage.getItem('flymac-theme');
@@ -55,6 +89,7 @@ export default function RootLayout({
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
       <body className="font-sans antialiased bg-white dark:bg-dark-bg text-charcoal dark:text-white/90">
         <ThemeProvider>
