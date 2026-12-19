@@ -8,9 +8,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Flymac Studios | FPV stories in motion",
+  title: "Flymac Studios | FPV Drone Filmmaking in Lagos",
   description:
-    "Flymac Studios creates cinematic FPV drone films for places, events, and ideas in motion.",
+    "Lagos-based FPV drone filmmaking for properties, events, and brands across Nigeria and West Africa.",
+  alternates: { canonical: "/" },
 };
 
 const disciplines = ["Property", "Events", "Cinematic", "Experimental"];
@@ -78,7 +79,7 @@ export default function HomePage() {
           <div className="about-art scroll-reveal">
             <Image
               className="about-portrait"
-              src="/graphite-fpv-pilot.png"
+              src="/graphite-fpv-pilot.jpg"
               alt="Graphite sketch portrait of an FPV pilot wearing flight goggles"
               fill
               sizes="(max-width: 700px) 100vw, 50vw"

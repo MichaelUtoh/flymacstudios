@@ -15,12 +15,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Flymac Studios | Live to Tell Stories",
+  metadataBase: new URL("https://www.flymacstudios.com"),
+  title: "Flymac Studios | FPV Drone Filmmaking in Lagos",
   description:
-    "Flymac Studios creates cinematic FPV drone films for places, events, and ideas in motion.",
+    "Lagos-based FPV drone filmmaking for properties, events, and brands across Nigeria and West Africa.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Flymac Studios | FPV stories in motion",
-    description: "Cinematic FPV filmmaking for places, events, and ideas in motion.",
+    type: "website",
+    locale: "en_NG",
+    siteName: "Flymac Studios",
+    url: "/",
+    title: "Flymac Studios | FPV Drone Filmmaking in Lagos",
+    description: "Lagos-based FPV drone filmmaking for properties, events, and brands across Nigeria and West Africa.",
+    images: [{ url: "/graphite-fpv-pilot.jpg", alt: "Graphite sketch portrait of an FPV drone pilot" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Flymac Studios | FPV Drone Filmmaking in Lagos",
+    description: "Lagos-based FPV drone filmmaking for properties, events, and brands across Nigeria and West Africa.",
+    images: ["/graphite-fpv-pilot.jpg"],
   },
 };
 
