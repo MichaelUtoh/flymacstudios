@@ -4,8 +4,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Disciplines | Flymac Studios",
-  description: "Explore the creative disciplines behind Flymac Studios.",
+  title: "FPV Film Disciplines | Flymac Studios",
+  description: "Explore aerial, event, and location focused FPV filmmaking by Flymac Studios in Lagos, Nigeria.",
+  alternates: { canonical: "/collections" },
 };
 
 const disciplines = [
